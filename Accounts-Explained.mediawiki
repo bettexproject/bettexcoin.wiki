@@ -1,312 +1,94 @@
-{|class="wikitable"
-! Command !! Parameters !! Description !! Requires unlocked wallet?
-|-
-!colspan="4" | Blockchain
-|-
-| <code>getbestblockhash</code> || &nbsp; || Returns the hash of the best (tip) block in the longest block chain. || N
-|-
-| <code>getblock</code> || &lt;hash&gt; [verbose] || Returns information about the block with the given hash. || N
-|-
-| <code>getblockchaininfo</code> || &nbsp; || Returns an object containing various state info regarding block chain processing. || N
-|-
-| <code>getblockcount</code> || &nbsp; || Returns the number of blocks in the longest block chain. || N
-|-
-| <code>getblockhash</code> || &lt;index&gt; || Returns hash of block in best-block-chain at index provided. || N
-|-
-| <code>getblockheader</code> || &lt;hash&gt; [verbose] || If verbose is false, returns a string that is serialized, hex-encoded data for block 'hash' header. If verbose is true, returns an Object with information about block &lt;hash&gt; header. || N
-|-
-| <code>getchaintips</code> || &nbsp; || Return information about all known tips in the block tree, including the main chain as well as orphaned branches. || N
-|-
-| <code>getdifficulty</code> || &nbsp; || Returns the proof-of-work difficulty as a multiple of the minimum difficulty. || N
-|-
-| <code>getmempoolinfo</code> || &nbsp; || Returns details on the active state of the TX memory pool. || N
-|-
-| <code>getrawmempool</code> || [verbose] || Returns all transaction ids in memory pool as a json array of string transaction ids. || N
-|-
-| <code>gettxout</code> || &lt;txid&gt; &lt;n&gt; [includemempool=true] || Returns details about an unspent transaction output. || N
-|-
-| <code>gettxoutsetinfo</code> || &nbsp; || Returns statistics about the unspent transaction output set. || N
-|-
-| <code>invalidateblock</code> || &lt;hash&gt; || Permanently marks a block as invalid, as if it violated a consensus rule.|| N
-|-
-| <code>reconsiderblock</code> || &lt;hash&gt; || Removes invalidity status of a block and its descendants, reconsider them for activation.
-This can be used to undo the effects of invalidateblock. || N
-|-
-| <code>verifychain</code> || [numblocks=288] || Verifies blockchain database. || N
-|-
-!colspan="4" | Control
-|-
-| <code>getinfo</code> || &nbsp; || Returns an object containing various state info. || N
-|-
-| <code>help</code> || [command] || List all commands, or get help for a specified command. || N
-|-
-| <code>stop</code> || &nbsp; || Stop BTXC server. || N
-|-
-!colspan="4" | Generating
-|-
-| <code>getgenerate</code> || &nbsp; || '''PoW Only''' Return if the server is set to generate coins or not. The default is false. It is set with the command line argument -gen (or bettex.conf setting gen) It can also be set with the setgenerate call. || N
-|-
-| <code>setgenerate</code> || &lt;generate&gt; [genproclimit] || '''PoW Only''' Set 'generate' true or false to turn generation on or off. Generation is limited to 'genproclimit' processors, -1 is unlimited. See the getgenerate call for the current setting. || N
-|-
-!colspan="4" | Mining
-|-
-| <code>getblocktemplate</code> || [jsonrequestobject] || '''PoW Only''' Returns data needed to construct a block to work on. || N
-|-
-| <code>getmininginfo</code> || &nbsp; || '''PoW Only''' Returns a json object containing mining-related information. || N
-|-
-| <code>getnetworkhashps</code> || [blocks] [height] || '''PoW Only''' Returns the estimated network hashes per second based on the last n blocks. || N
-|-
-| <code>prioritisetransaction</code> || &lt;txid&gt; &lt;priority delta&gt; &lt;fee delta&gt; || Accepts the transaction into mined blocks at a higher (or lower) priority || N
-|-
-| <code>reservebalance</code> || [reserve] [amount] || Show or set the reserve amount not participating in network protection. If no parameters provided current setting is printed. || Y
-|-
-| <code>submitblock</code> || &lt;hexdata&gt; [jsonparamatersobject] || '''PoW Only''' Attempts to submit new block to network. || N
-|-
-!colspan="4" | Network
-|-
-| <code>addnode</code> || &lt;node&gt; &lt;add&#124;remove&#124;onetry&gt; || Attempts add or remove a node from the addnode list. Or try a connection to a node once. || N
-|-
-| <code>clearbanned</code> || &nbsp; || '''version 3.1.0''' Clear all banned IPs. || N
-|-
-| <code>disconnectnode</code> || &lt;node&gt; || '''version 3.1.0''' Immediately disconnects from the specified node. || N
-|-
-| <code>getaddednodeinfo</code> || &lt;dns&gt; [node] || Returns information about the given added node, or all added nodes.
-(note that onetry addnodes are not listed here)
-If dns is false, only a list of added nodes will be provided,
-otherwise connected information will also be available. || N
-|-
-| <code>getconnectioncount</code> || &nbsp; || Returns the number of connections to other nodes. || N
-|-
-| <code>getnettotals</code> || &nbsp; || Returns information about network traffic, including bytes in, bytes out, and current time. || N
-|-
-| <code>getnetworkinfo</code> || &nbsp; || Returns an object containing various state info regarding P2P networking. || N
-|-
-| <code>getpeerinfo</code> || &nbsp; || Returns data about each connected network node as a json array of objects. || N
-|-
-| <code>listbanned</code> || &nbsp; || '''version 3.1.0''' List all banned IPs/Subnets. || N
-|-
-| <code>ping</code> || &nbsp; || Requests that a ping be sent to all other nodes, to measure ping time. || N
-|-
-| <code>setban</code> || &lt;ip(/netmask)&gt; &lt;add&#124;remove&gt; [bantime] [absolute] || '''version 3.1.0''' Attempts add or remove a IP/Subnet from the banned list. || N
-|-
-!colspan="4" | BTXC
-|-
-| <code>checkbudgets</code> || &nbsp; || Initiates a buddget check cycle manually. || N
-|-
-| <code>createmasternodekey</code> || &nbsp; || Create a new masternode private key. || N
-|-
-| <code>getbudgetinfo</code> || [proposal] || Show current masternode budgets with optional filter by proposal name. || N
-|-
-| <code>getbudgetprojection</code> || &nbsp; || Show the projection of which proposals will be paid the next cycle. || N
-|-
-| <code>getbudgetvotes</code> || &lt;proposal&gt; || Print vote information for a budget proposal. || N
-|-
-| <code>getmasternodecount</code> || &nbsp; || Get masternode count values. || N
-|-
-| <code>getmasternodeoutputs</code> || &nbsp; || Print all masternode transaction outputs. || N
-|-
-| <code>getmasternodescores</code> || [blocks=10] || Print list of winning masternode by score. || N
-|-
-| <code>getmasternodestatus</code> || &nbsp; || Print masternode status. || N
-|-
-| <code>getmasternodewinners</code> || [blocks=10] [filter] || Print the masternode winners for the last ''n'' blocks || N
-|-
-| <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
-|-
-| <code>getpoolinfo</code> || &nbsp; || '''Depreciated in version 3.0.0''' Returns anonymous pool-related information || N
-|-
-| <code>listmasternodeconf</code> || [filter] || Print masternode.conf in JSON format. || N
-|-
-| <code>listmasternodes</code> || [filter] || Get a ranked list of masternodes. Optional filter by txhash, status, or payment address. || N
-|-
-| <code>masternode</code> || &lt;command&gt; || '''Depreciated in version 2.3.1''' Set of commands to execute masternode related actions. || Y/N
-|-
-| <code>masternodeconnect</code> || &lt;address&gt; || Attempts to connect to specified masternode address. || N
-|-
-| <code>masternodecurrent</code> || &nbsp || Get current masternode winner. || N
-|-
-| <code>masternodedebug</code> || &nbsp || Print masternode status. || N
-|-
-| <code>mnbudget</code> || &lt;command&gt; [passphrase] || '''Depreciated in version 2.3.1''' Vote or show current budgets. || N
-|-
-| <code>mnbudgetrawvote</code> || &lt;masternode-tx-hash&gt; &lt;masternode-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
-|-
-| <code>mnbudgetvote</code> || &lt;local&#124;many&#124;alias&gt; &lt;votehash&gt; &lt;yes&#124;no&gt; [alias] || Vote on a budget proposal. || N
-|-
-| <code>mnfinalbudget</code> || &lt;command&gt; [passphrase] || Vote or show current budgets. || Y/N
-|-
-| <code>mnsync</code> || &lt;status&#124;reset&gt; || Returns the sync status or resets sync. || N
-|-
-| <code>preparebudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;bettex-address&gt; &lt;monthly-payment&gt; || Prepare proposal for network by signing and creating tx. || Y
-|-
-| <code>spork</code> || &lt;show&#124;active&gt; || Print raw value or active status of sporks. || N
-|-
-| <code>startmasternode</code> || &lt;local&#124;all&#124;many&#124;missing&#124;disabled&#124;alias&gt; &lt;lockwallet&gt; [alias] || Attempts to start one or more masternode(s). || Y/N
-|-
-| <code>submitbudget</code> || &lt;proposal-name&gt; &lt;url&gt; &lt;payment-count&gt; &lt;block-start&gt; &lt;bettex-address&gt; &lt;monthly-payment&gt; &lt;fee-tx&gt; || Submit proposal to the network. || N
-|-
-!colspan="4" | Raw Transactions
-|-
-| <code>createrawtransaction</code> || [{"txid":txid,"vout":n},...] {address:amount,...} || Creates a [[Raw Transactions|raw transaction]] spending given inputs. || N
-|-
-| <code>decoderawtransaction</code> || &lt;hex string&gt; || Produces a human-readable JSON object for a [[Raw Transactions|raw transaction]]. || N
-|-
-| <code>decodescript</code> || &lt;hex&gt; || Decode a hex-encoded script. || N
-|-
-| <code>getrawtransaction</code> || &lt;txid&gt; [verbose=0] || Returns [[Raw Transactions|raw transaction]] representation for given transaction id. || N
-|-
-| <code>sendrawtransaction</code> || &lt;hexstring&gt; [allowhighfees=false] [swiftx=false] || Submits raw transaction (serialized, hex-encoded) to local node and network. || N
-|-
-| <code>signrawtransaction</code> || &lt;hexstring&rt; [{"txid":txid,"vout":n,"scriptPubKey":hex},...] [&lt;privatekey1&gt;,...] [sighashtype=ALL] || Adds signatures to a [[Raw Transactions|raw transaction]] and returns the resulting raw transaction. || Y/N
-|-
-!colspan="4" | Utility
-|-
-| <code>createmultisig</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; || Creates a multi-signature address with n signature of m keys required. || N
-|-
-| <code>estimatefee</code> || &lt;nblocks&gt; || Estimates the approximate fee per kilobyte needed for a transaction to begin confirmation within nblocks blocks. || N
-|-
-| <code>estimatepriority</code> || &lt;nblocks&gt; || Estimates the approximate priority a zero-fee transaction needs to begin confirmation within nblocks blocks. || N
-|-
-| <code>validateaddress</code> || &lt;bettexaddress&gt; || Return information about the given bettex address. || N
-|-
-| <code>verifymessage</code> || &lt;bettexaddress&gt; &lt;signature&gt; &lt;message&gt; || Verify a signed message. || N
-|-
-!colspan="4" | Wallet
-|-
-| <code>addmultisigaddress</code> || &lt;nrequired&gt; &lt;'["key",...]'&gt; [account] || Add a nrequired-to-sign multisignature address to the wallet.
-Each key is a BTXC address or hex-encoded public key.
-If 'account' is specified, assign address to that account. || Y/N
-|-
-| <code>autocombinerewards</code> || &lt;true&#124;false&gt; [threshold] || Wallet will automatically monitor for any coins with value below the threshold amount, and combine them if they reside with the same BTXC address. || Y
-|-
-| <code>backupwallet</code> || &lt;destination&gt; || Safely copies wallet.dat to destination, which can be a directory or a path with filename. || N
-|-
-| <code>bip38decrypt</code> || &lt;bettexaddress&gt; &lt;passphrase&gt; || Decrypts and then imports password protected private key. || Y
-|-
-| <code>bip38encrypt</code> || &lt;bettexaddress&gt; &lt;passphrase&gt; || Encrypts a private key corresponding to 'bettexaddress'. || Y
-|-
-| <code>dumpprivkey</code> || &lt;bettexaddress&gt; || Reveals the private key corresponding to 'bettexaddress'. || Y
-|-
-| <code>dumpwallet</code> || &lt;filename&gt; || Dumps all wallet keys in a human-readable format. || Y
-|-
-| <code>encryptwallet</code> || &lt;passphrase&gt; || Encrypts the wallet with &lt;passphrase&gt;. || N
-|-
-| <code>getaccount</code> || &lt;bettexaddress&gt; || Returns the account associated with the given address. || N
-|-
-| <code>getaccountaddress</code> || &lt;account&gt; || Returns the current bitcoin address for receiving payments to this account. If &lt;account&gt; does not exist, it will be created along with an associated new address that will be returned. || N
-|-
-| <code>getaddressesbyaccount</code> || &lt;account&gt; || Returns the list of addresses for the given account. || N
-|-
-| <code>getbalance</code> || [account] [minconf=1] [includeWatchonly=false] || If [account] is not specified, returns the server's total available balance.<br/>If [account] is specified, returns the balance in the account. || N
-|-
-| <code>getnewaddress</code> || [account] || Returns a new BTXC address for receiving payments.  If [account] is specified payments received with the address will be credited to [account]. || Y
-|-
-| <code>getrawchangeaddress</code> || &nbsp; || Returns a new BTXC address, for receiving change.  This is for use with raw transactions, NOT normal use. || N
-|-
-| <code>getreceivedbyaccount</code> || [account] [minconf=1] || Returns the total amount received by addresses with [account] in transactions with at least [minconf] confirmations. If [account] not provided return will include all transactions to all accounts. || N
-|-
-| <code>getreceivedbyaddress</code> || &lt;bettexaddress&gt; [minconf=1] || Returns the amount received by &lt;bettexaddress&gt; in transactions with at least [minconf] confirmations. It correctly handles the case where someone has sent to the address in multiple transactions. Keep in mind that addresses are only ever used for receiving transactions. Works only for addresses in the local wallet, external addresses will always show 0. || N
-|-
-| <code>getstakesplitthreshold</code> || &nbsp || Returns the threshold for stake splitting. || N
-|-
-| <code>getstakingstatus</code> || &nbsp || Returns an object containing various staking information. || N
-|-
-| <code>gettransaction</code> || &lt;txid&gt; [includeWatchonly] || Get detailed information about in-wallet transaction &lt;txid&gt;. || N
-|-
-| <code>getunconfirmedbalance</code> || &nbsp; || Returns the server's total unconfirmed balance
-. || N
-|-
-| <code>getwalletinfo</code> || &nbsp; || Returns an object containing various wallet state info. || N
-|-
-| <code>importaddress</code> || &lt;address&gt; [label] [rescan=true] || Adds an address or script (in hex) that can be watched as if it were in your wallet but cannot be used to spend. || Y
-|-
-| <code>importprivkey</code> || &lt;bettexprivkey&gt; [label] [rescan=true] || Adds a private key (as returned by dumpprivkey) to your wallet. || Y
-|-
-| <code>importwallet</code> || &lt;filename&gt; || Imports keys from a wallet dump file (see dumpwallet). || Y
-|-
-| <code>keypoolrefill</code> || &lt;newsize&gt; || Fills the keypool. || Y
-|-
-| <code>listaccounts</code> || [minconf] [includeWatchonly=false] || Returns Object that has account names as keys, account balances as values. || N
-|-
-| <code>listaddressgroupings</code> || &nbsp; || Returns all addresses in the wallet and info used for coincontrol. || N
-|-
-| <code>listlockunspent</code> || &nbsp; || Returns list of temporarily unspendable outputs. || N
-|-
-| <code>listreceivedbyaccount</code> || [minconf=1] [includeempty=false] [includeWatchonly=false] || List balances by account. || N
-|-
-| <code>listreceivedbyaddress</code> || [minconf=1] [includeempty=false] [includeWatchonly=false] || List balances by receiving address. || N
-|-
-| <code>listsinceblock</code> || [blockhash] [target-confirmations] [includeWatchonly=false] || Get all transactions in blocks since block [blockhash], or all transactions if omitted. || N
-|-
-| <code>listtransactions</code> || [account] [count=10] [from=0] [includeWatchonly=false] || Returns up to [count] most recent transactions skipping the first [from] transactions for account [account]. If [account] not provided it'll return recent transactions from all accounts.
-|| N
-|-
-| <code>listunspent</code> || [minconf=1] [maxconf=999999] ['["addresses",...]'] || Returns array of unspent transaction outputs with between minconf and maxconf (inclusive) confirmations. Optionally filter to only include txouts paid to specified addresses. || N
-|-
-| <code>lockunspent</code> || &lt;unlock&gt; &lt;'[{"txid":"txid","vout":n},...]'&gt; || Updates list of temporarily unspendable outputs. || Y
-|-
-| <code>move</code> || &lt;fromaccount&gt; &lt;toaccount&gt; &lt;amount&gt; [minconf=1] [comment] || Move from one account in your wallet to another || N
-|-
-| <code>sendfrom</code> || &lt;fromaccount&gt; &lt;tobettexaddress&gt; &lt;amount&gt; [minconf=1] [comment] [comment-to] || &lt;amount&gt; is a real and is rounded to 8 decimal places. Will send the given amount to the given address, ensuring the account has a valid balance using [minconf] confirmations. Returns the transaction ID if successful (not in JSON object). || Y
-|-
-| <code>sendmany</code> || &lt;fromaccount&gt; {address:amount,...} [minconf=1] [comment] || Send multiple times. Amounts are double-precision floating point numbers || Y
-|-
-| <code>sendtoaddress</code> || &lt;bettexaddress&gt; &lt;amount&gt; [comment] [comment-to] || Send an amount to a given address. &lt;amount&gt; is a real and is rounded to 8 decimal places. Returns the transaction ID &lt;txid&gt; if successful. || Y
-|-
-| <code>sendtoaddressix</code> || &lt;bettexaddress&gt; &lt;amount&gt; [comment] [comment-to] || Send an amount to a given address using SwiftX. &lt;amount&gt; is a real and is rounded to 8 decimal places. Returns the transaction ID &lt;txid&gt; if successful. || Y
-|-
-| <code>setaccount</code> || &lt;bettexaddress&gt; &lt;account&gt; || Sets the account associated with the given address. Assigning address that is already assigned to the same account will create a new address associated with that account. || N
-|-
-| <code>setstakesplitthreshold</code> || &lt;value&gt; || This will set the output size of your stakes to never be below the given value. || Y
-|-
-| <code>settxfee</code> || &lt;amount&gt; || Set the transaction fee per kB. || N
-|-
-| <code>signmessage</code> || &lt;bettexaddress&gt; &lt;message&gt; || Sign a message with the private key of an address. || Y
-|-
-| <code>walletlock</code> || &nbsp; || Removes the wallet encryption key from memory, locking the wallet. || Y
-|-
-| <code>walletpassphrase</code> || &lt;passphrase&gt; &lt;timeout&gt; [anonymizeonly=false] || Stores the wallet decryption key in memory for 'timeout' seconds. || N
-|-
-| <code>walletpassphrasechange</code> || &lt;oldpassphrase&gt; &lt;newpassphrase&gt; || Changes the wallet passphrase from 'oldpassphrase' to 'newpassphrase'. || N
-|-
-!colspan="4" | Zerocoin
-|-
-| <code>exportzerocoins</code> || &lt;include_spent&gt; [denomination] || Exports zerocoin mints that are held by this wallet.dat || Y
-|-
-| <code>getarchivedzerocoin</code> || &nbsp; || Display zerocoins that were archived because they were believed to be orphans. || Y
-|-
-| <code>getspentzerocoinamount</code> || &lt;hexstring&gt; &lt;index&gt; || Returns value of spent zerocoin output designated by transaction hash and input index. || N
-|-
-| <code>getzerocoinbalance</code> || &nbsp; || Returns the balance of all unspent zerocoins in this wallet. || Y
-|-
-| <code>importzerocoins</code> || &lt;importdata&gt; || Import zerocoin mints. Adds raw zerocoin mints to the wallet.dat.
-Note it is recommended to use the json export created from the exportzerocoins RPC call || Y
-|-
-| <code>listmintedzerocoins</code> || &nbsp; || Return an array of zerocoin mints. || Y
-|-
-| <code>listspentzerocoins</code> || &nbsp; || Return an array of spent zerocoins. || Y
-|-
-| <code>listzerocoinamounts</code> || &nbsp; || List the denomination amounts held in this wallet. || Y
-|-
-| <code>mintzerocoin</code> || &lt;amount&gt; || Mint given amount from BTX to zBTX. || Y
-|-
-| <code>reconsiderzerocoins</code> || &nbsp; || Check archived zBTX list to see if any mints were added to the blockchain.. || Y
-|-
-| <code>resetmintzerocoin</code> || [extended_search] || Scan the blockchain for all of the zerocoins that are held in the wallet.dat. Update any meta-data that is incorrect. || Y
-|-
-| <code>resetspentzerocoin</code> || &nbsp; || Scan the blockchain for all of the zerocoins that are held in the wallet.dat. Reset mints that are considered spent that did not make it into the blockchain. || Y
-|-
-| <code>spendzerocoin</code> || &lt;amount&gt; &lt;mintchange&gt; &lt;minimizechange&gt; &lt;seclevel&gt; &lt;address&gt; || Spend zBTX to given address with optional reminting of change. || Y
-|}
+== Introduction ==
 
-==Error Codes==
+Think about what happens when you give a bank teller some cash and ask that it be deposited into your account. You tell them your account number, and they credit your account with that amount of money.
 
-See [https://github.com/bitcoin/bitcoin/blob/62f2d769e45043c1f262ed45babb70fe237ad2bb/src/rpc/protocol.h#L30 rpcprotocol.h] for the list of error codes and their meanings.
+The money itself is mixed up with all of the other money in the bank, and is given out to other customers with other account numbers.
+
+With the Bitcoin "accounts" feature, you are the bank. The balance you see is the total balance for all accounts, and you can create an arbitrary number of accounts.
+
+When you receive bitcoins, they are always assigned to one of your accounts, and you can change which account is credited based on which bitcoin address receives the coins, just like you tell a bank teller which account to credit when you deposit cash in your bank. However, sending bitcoins is like withdrawing cash from the bank; the coins that are sent out and debited from an account are almost always not the same coins that were deposited into that account.
+
+== Accounts ==
+
+Bitcoin version 0.3.18 and later implements several RPC methods to maintain separate account balances in a single Bitcoin wallet.  The accounts feature makes it easy to keep track of how much money you have received from different sources or to keep track of how much money you have spent on different things.
+
+== Account Weaknesses ==
+
+Since the accounts feature was introduced, several services have used it to keep track of customer's bitcoin balances and have had the following problems:
+
+* Wallet backups are an issue; if you rely on a good backup of wallet.dat then a backup must be done every time an address is associated with an account and every time the 'move' command is used.
+* The accounts code does not scale up to thousands of accounts with tens of thousands of transactions, because by-account (and by-account-by-time) indices are not implemented. So many operations (like computing an account balance) require accessing every wallet transaction.
+* Most applications already have a customer database, implemented with MySQL or some other relational database technology. It is awkward at best to keep the bitcoin-maintained Berkely DB wallet database and the application database backed up and synchronized at all times.
+
+== Account Names ==
+
+Accounts are named with arbitrary strings; you may use any [http://www.json.org/ JSON] string other than "*" (JSON strings are sent and returned as UTF-8 encoded Unicode).
+
+Bitcoin creates two accounts automatically:  it implicitly creates a default account with the empty string as its name, and it explicitly creates an account named '''Your Address''' when a new wallet is created.
+
+== The Default Account ==
+
+The default account is named with the empty string ("" in JSON).  Generated coins are always credited to the default account, and the ''sendtoaddress'' method always debits the default account.
+
+== Accounts and Receiving Addresses ==
+
+Each account is associated with zero or more receiving addresses, and every receiving address is associated with exactly one account.  Coins sent to a receiving address in the wallet are credited to the associated account.
+
+Accounts are associated with receiving addresses by using the ''getaccountaddress'', ''getnewaddress'' or ''setaccount'' methods.
+
+''getaccountaddress'' will return the same address until coins are received on that address; once coins have been received, it will generate and return a new address.
+
+''getnewaddress'' always generates and returns a new address.
+
+''setaccount'' changes the account associated with an existing address.  Coins previously received on that address (if any) will be debited from the previous account's balance and credited to the address' new account.  Note that doing so may make the previous account's balance negative.
+
+Use the ''getaddressesbyaccount'' method to list all addresses associated with an account.
+
+== Sending ==
+
+The ''sendfrom'' method sends coins and debits the specified account.  It does **not** change Bitcoin's algorithm for selecting which coins in the wallet are sent-- you should think of the coins in the wallet as being mixed together when they are received.  There is no way to ask Bitcoin to "create a payment transaction using the coins received from these previously received transactions" without using the raw transactions API(which is not part of the account system.)
+
+The ''sendtoaddress'' method works like ''sendfrom'', but always debits the default account.
+
+The send will fail if the account has insufficient funds, with two exceptions:
+
+  - 'sendtoaddress' always succeeds if there are sufficient funds in the
+    server's wallet.  For example, if your wallet account balances were 100 BTC in account
+    'foo' and 0 BTC in the default account, then the balances after ''sendtoaddress
+    1PC9aZC4hNX2rmmrt7uHTfYAS3hRbph4UN 10.00'' would be 100 in account 'foo' and -10.00 in
+    the default account (and the overall server balance would go from 100 to 90 BTC).  On
+    the other hand, using 'sendfrom' to send from the default account with a zero balance
+    will fail with message "Account has insufficient funds".
+
+  - The check for sufficient funds is done before paying transaction fees (if any); if a
+    [[transaction fee]] is needed, and there are sufficient funds in the wallet, then the
+    transaction fee will be paid and debited from the account.  For example, if account
+    'foo' contains 10 bitcoins, you ''sendfrom foo 15VjRaDX9zpbA8LVnbrCAFzrVzN7ixHNsC 10'',
+    and the transaction costs 0.01, 'foo's balance will be -0.01 bitcoins.
+
+== Account -> Account Transfers ==
+
+Use the ''move'' method to transfer balances from one account to another. Moves are not broadcast to the network, and never incur transaction fees; they just adjust account balances in the wallet.
+
+== Account Balance and History==
+
+The ''getbalance'' method returns the bitcoin balance for either the entire wallet (if no argument is given) or for a particular account.
+
+The ''listtransactions <account> [N]'' method returns the last N (default 10) transactions that affected the account's balance.  "listtransactions '*' [N]" will return the last N transactions for all accounts.
+
+== Typical Uses ==
+
+This section describes how typical web site code running on a web server uses the JSON-RPC API to keep track of customers' accounts.
+* Customer '''creates an account''' on the website:  web server either assigns them a unique customer id number or uses their email address or other unique identifier, calls ''getaccountaddress "userid"'' and tells the customer to send to that address to fund their account.
+* Customer '''receives coins''' to fund their account: web server isn't involved.
+* Customer is shown their '''current balance''':  ''getbalance "userid" 6'' to get their 'confirmed' balance, and subtracts it from ''getbalance "userid" 0'' to get their 'unconfirmed' balance.
+* Show the customer an **itemized list** of transactions:  ''listtransactions "userid"''
+* Customer '''sends coins''' to another bitcoin address: ''sendfrom "userid" <address> <amount>''
+* Customer '''transfers coins''' to another customer:  ''move "userid1" "userid2" <amount>''
+* You '''make a sale''', paid for with bitcoins in the customer's account:  ''move "userid" "" <amount> 6 "purchased item"'', and if it succeeds, send them the product.
+* Customer is '''charged a fee''' for use of the service:  ''move "userid" "FEES" <amount>''  (using special accounts like "FEES" can make your application's logic much simpler)
+* Customer '''purchases bitcoins''' from you:  ''move "AVAILABLE" "userid" <amount>'' (assuming the bitcoins you are selling are kept track of in an "AVAILABLE" account)
 
 ==See Also==
 
-* [[API reference JSON-RPC]]
-* [http://code.gogulski.com/bitcoin-php/class_bitcoin_client.html PHP BitcoinClient Class Reference]
-
-==References==
-<references />
+* [[Original Bitcoin client/API_Calls_list|API_Calls_list]]
