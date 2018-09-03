@@ -1,1 +1,0 @@
-[[accounts explained|Accounts]] are used to organize addresses.
